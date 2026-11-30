@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThaiyalPathivu (தையல் பதிவு) — 3-Min Instagram Reel Demo | Team K Cube</title>
+  <!-- Google Fonts: Inter Tight & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #140810;
+      color: #FAF6EE;
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Top Banner Header */
+    .header-banner {
+      max-width: 900px;
+      width: 100%;
+      background: #2A1521;
+      border: 2px solid #C89447;
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFDF9;
+      letter-spacing: -0.02em;
+    }
+    .badge-pill {
+      display: inline-block;
+      background: #C89447;
+      color: #2A1521;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+    .team-pill {
+      display: inline-block;
+      background: rgba(250, 246, 238, 0.15);
+      color: #D4A359;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 89, 0.4);
+    }
+
+    /* Main Container with 9:16 Reel Player and Scene Controls */
+    .main-workspace {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* Reel Phone Frame Wrapper */
+    .reel-frame-container {
+      width: 420px;
+      height: 750px;
+      background: #000000;
+      border: 10px solid #2A1521;
+      border-radius: 46px;
+      box-shadow: 0 25px 60px rgba(200, 148, 71, 0.2), 0 0 0 2px #C89447;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Phone Speaker / Dynamic Island Notch */
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 24px;
+      background: #140810;
+      border-radius: 12px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 10px;
+    }
+    .camera-lens {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #080306;
+      border: 1.5px solid #2A1521;
+    }
+    .speaker-bar {
+      width: 38px;
+      height: 4px;
+      background: #2A1521;
+      border-radius: 2px;
+    }
+
+    /* Canvas Element (9:16 ratio) */
+    #reelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #FAF6EE;
+    }
+
+    /* Right Control & Chapters Panel */
+    .controls-panel {
+      flex: 1;
+      min-width: 320px;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: #2A1521;
+      border: 1.5px solid #C89447;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: #C89447;
+      color: #2A1521;
+    }
+    .btn-primary:hover {
+      background: #D4A359;
+    }
+    .btn-record {
+      background: #A0384B;
+      color: #FFFDF9;
+      border: 1.5px solid #FFFDF9;
+    }
+    .btn-record.recording {
+      animation: pulse 1s infinite alternate;
+      background: #D32F2F;
+    }
+    .btn-secondary {
+      background: rgba(250, 246, 238, 0.12);
+      color: #FAF6EE;
+      border: 1px solid rgba(250, 246, 238, 0.25);
+    }
+    .btn-secondary:hover {
+      background: rgba(250, 246, 238, 0.2);
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    /* Scene Chapter Items */
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .chapter-item {
+      background: rgba(250, 246, 238, 0.05);
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chapter-item:hover {
+      background: rgba(250, 246, 238, 0.1);
+      border-color: #C89447;
+    }
+    .chapter-item.active {
+      background: #FAF6EE;
+      color: #2A1521;
+      border-color: #C89447;
+      box-shadow: 0 4px 15px rgba(200, 148, 71, 0.3);
+    }
+    .chapter-item.active .chap-title {
+      color: #2A1521;
+    }
+    .chapter-item.active .chap-time {
+      background: #2A1521;
+      color: #D4A359;
+    }
+    .chap-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .chap-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFDF9;
+    }
+    .chap-time {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(200, 148, 71, 0.25);
+      color: #D4A359;
+      font-family: monospace;
+    }
+    .chap-desc {
+      font-size: 11px;
+      opacity: 0.85;
+      line-height: 1.4;
+    }
+
+    /* Subtitles Box */
+    .caption-box {
+      margin-top: 10px;
+      background: #190B13;
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #D4A359;
+    }
+    .caption-box strong {
+      color: #FFFDF9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Banner -->
+  <div class="header-banner">
+    <div>
+      <div style="margin-bottom: 4px;">
+        <span class="badge-pill">Scaler & Wispr Flow Hackathon</span>
+        <span class="team-pill">Team: K Cube</span>
+      </div>
+      <h1 class="brand-title">ThaiyalPathivu (தையல் பதிவு) — 3-Minute Instagram Reel Video</h1>
+    </div>
+    <div class="btn-row">
+      <button id="recordBtn" class="btn-record">
+        <span>🔴 Download Reel (.webm / .mp4)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Workspace: Phone Frame (Left) + Video Studio Controls (Right) -->
+  <div class="main-workspace">
+
+    <!-- 9:16 Vertical Instagram Reel Phone Screen -->
+    <div class="reel-frame-container">
+      <div class="dynamic-island">
+        <div class="camera-lens"></div>
+        <div class="speaker-bar"></div>
+      </div>
+      <canvas id="reelCanvas" width="720" height="1280"></canvas>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel">
+      
+      <!-- Video Player Control Bar -->
+      <div class="card">
+        <div class="btn-row" style="margin-bottom: 14px;">
+          <button id="playBtn" class="btn-primary" style="width: 120px;">
+            <span id="playIcon">▶ Play Reel</span>
+          </button>
+          <button id="restartBtn" class="btn-secondary">
+            <span>↺ Restart</span>
+          </button>
+          <button id="muteBtn" class="btn-secondary">
+            <span id="muteLabel">🔊 Voiceover On</span>
+          </button>
+          <div style="margin-left: auto; font-family: monospace; font-size: 14px; font-weight: 800; color: #D4A359;">
+            <span id="timeDisplay">00:00</span> / 03:00
+          </div>
+        </div>
+
+        <!-- Timeline Progress Bar -->
+        <div style="background: rgba(250, 246, 238, 0.1); height: 8px; border-radius: 4px; overflow: hidden; cursor: pointer;" id="timelineBar">
+          <div id="progressFill" style="background: #C89447; height: 100%; width: 0%; transition: width 0.1s linear;"></div>
+        </div>
+      </div>
+
+      <!-- Live Voiceover & Captions -->
+      <div class="card">
+        <h3 style="font-size: 14px; font-weight: 900; color: #D4A359; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+          🎙️ Live Female Voiceover & Kinetic Reel Subtitles:
+        </h3>
+        <div class="caption-box" id="liveCaption">
+          "Hello everyone! We are Team K Cube, presenting ThaiyalPathivu for the Scaler and Wispr Flow Hackathon..."
+        </div>
+      </div>
+
+      <!-- 6 Chapters of the 3-Minute Video -->
+      <div class="card">
+        <h3 style="font-size: 14px; font-weight: 900; color: #D4A359; margin-bottom: 12px;">
+          📌 Reel Chapters (Click to Jump):
+        </h3>
+        <div class="chapters-list" id="chaptersList">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // 3-Minute Reel Storyboard (Total: 180 seconds)
+    const scenes = [
+      {
+        id: 'intro',
+        title: '1. Team K Cube & Bharat Problem',
+        startTime: 0,
+        endTime: 28,
+        duration: 28,
+        tag: 'TEAM K CUBE INTRO',
+        voiceText: "Hello everyone! We are Team K Cube, presenting ThaiyalPathivu for the Scaler and Wispr Flow 'India Runs on Voice' Hackathon. Across India, over 12 million independent tailoring shops and boutique artisans power our daily fashion. Yet every single day, tailors struggle with chalk-covered hands, paper diaries, lost customer measurements, and complex mental math. Today, Team K Cube transforms this with a voice-first operating system designed for how Bharat actually speaks.",
+        headline: "INDIA RUNS ON VOICE",
+        subhead: "Team K Cube • Scaler & Wispr Flow Hackathon",
+        details: [
+          "❌ Chalk-dusted hands unable to type",
+          "❌ 10+ min lost per customer booking",
+          "⚡ ThaiyalPathivu: 100% Hands-free Voice AI"
+        ]
+      },
+      {
+        id: 'engine',
+        title: '2. Wispr Flow Omnilingual Engine',
+        startTime: 28,
+        endTime: 58,
+        duration: 30,
+        tag: 'VOICE AI ENGINE',
+        voiceText: "At the heart of ThaiyalPathivu is the Wispr Flow Omnilingual Voice Engine. Indian tailors do not speak in rigid formal English. They speak in natural mixed dialects. Our semantic parser seamlessly decodes complex numbers, fractions like arai and aadha, and handles both number-first and keyword-first speech — whether the tailor says chest 36 or 36 chest — with zero typing required.",
+        headline: "WISPR FLOW VOICE ENGINE",
+        subhead: "Tamil • English • Tanglish • Hindi • Hinglish",
+        details: [
+          "✓ Decodes fractions: arai (1/2), kaal (1/4), aadha (0.5)",
+          "✓ Bidirectional: 'chest 36' & '36 chest'",
+          "✓ Real-time Web Audio API soundwave visualizer"
+        ]
+      },
+      {
+        id: 'order_demo',
+        title: '3. 3-Sec Voice Booking Demo',
+        startTime: 58,
+        endTime: 95,
+        duration: 37,
+        tag: 'LIVE VOICE BOOKING',
+        voiceText: "Watch how effortlessly an order is booked. The tailor simply taps the golden microphone and speaks naturally: Priya Murugan, lining blouse, chest 36, waist 30, length 14.5, advance 200, delivery this Friday. In less than three seconds, Wispr Flow extracts the customer's name, selects the garment, auto-calculates the stitching bill, deducts the advance payment, and records every body measurement into the digital ledger.",
+        headline: "LIVE ORDER IN 3 SECONDS",
+        subhead: "Priya Murugan • Lining Blouse (Double Stitch)",
+        details: [
+          "🎙️ Dictation: 'Priya Murugan blouse chest 36 waist 30 length 14.5 advance 200'",
+          "✓ Auto-calculated: Bill ₹420 • Advance ₹200 • Due ₹220",
+          "✓ Order TH-104 Generated with zero typing!"
+        ]
+      },
+      {
+        id: 'anatomy',
+        title: '4. Visual Garment Anatomy & Blueprints',
+        startTime: 95,
+        endTime: 135,
+        duration: 40,
+        tag: 'CAD DRESS BLUEPRINT',
+        voiceText: "Next, our interactive Visual Garment Anatomy. Tailors can switch between Front and Back views for saree blouses, inspect sweetheart necklines, princess seam darts, bust apex points, and deep back necklines with dori latkans. Tapping any dimension line on the mannequin blueprint instantly focuses that measurement input, with real-time cutting advice tailored to Indian boutique standards.",
+        headline: "VISUAL GARMENT ANATOMY",
+        subhead: "Interactive Tailor Blueprint (Front & Back Views)",
+        details: [
+          "👗 Blouse: Sweetheart neck, princess darts & apex dots",
+          "🪡 Deep back neck cutout with dori tassel ties",
+          "📐 Tapping mannequin line auto-focuses the input!"
+        ]
+      },
+      {
+        id: 'billing',
+        title: '5. 41-Stitching Rates & WhatsApp Bills',
+        startTime: 135,
+        endTime: 165,
+        duration: 30,
+        tag: 'BOUTIQUE COMMERCE',
+        voiceText: "ThaiyalPathivu comes pre-loaded with a comprehensive 41 stitching rate card across seven categories — from simple blouses to intricate Aari bridal embroidery and school uniforms. With a single click, tailors generate professional bilingual WhatsApp invoices with instant UPI payment QR codes, eliminating payment disputes and delighting customers.",
+        headline: "41-STITCHING RATE CARD",
+        subhead: "1-Click WhatsApp Invoices with UPI QR Code",
+        details: [
+          "🧵 41 rates across 7 categories (Aari, Anarkali, Uniforms)",
+          "📱 1-Click WhatsApp bilingual invoices (Tamil & English)",
+          "⚡ Instant UPI QR code for cashless advance payments"
+        ]
+      },
+      {
+        id: 'closing',
+        title: '6. K Cube Vision & Hackathon Finale',
+        startTime: 165,
+        endTime: 180,
+        duration: 15,
+        tag: 'TEAM K CUBE FINALE',
+        voiceText: "Built offline-first with zero cloud latency, ThaiyalPathivu safeguards customer history while putting the power of AI into every tailor's hands. We are Team K Cube, proud to build for the Scaler and Wispr Flow Hackathon — proving that India truly runs on voice. Thank you!",
+        headline: "TEAM K CUBE VISION",
+        subhead: "Empowering 12 Million Artisans Across Bharat",
+        details: [
+          "✓ 100% Offline-First local storage architecture",
+          "✓ Real-time voice intelligence for Indian boutiques",
+          "🌟 Scaler & Wispr Flow Hackathon 2026"
+        ]
+      }
+    ];
+
+    const TOTAL_DURATION = 180;
+    let currentTime = 0;
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let isMuted = false;
+    let isRecording = false;
+    let selectedVoice = null;
+    let lastSpokenScene = -1;
+
+    const canvas = document.getElementById('reelCanvas');
+    const ctx = canvas.getContext('2d');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const restartBtn = document.getElementById('restartBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const muteLabel = document.getElementById('muteLabel');
+    const recordBtn = document.getElementById('recordBtn');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const progressFill = document.getElementById('progressFill');
+    const liveCaption = document.getElementById('liveCaption');
+    const chaptersList = document.getElementById('chaptersList');
+    const timelineBar = document.getElementById('timelineBar');
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    // Load Web Speech Female Voice
+    function initVoice() {
+      if ('speechSynthesis' in window) {
+        const voices = window.speechSynthesis.getVoices();
+        selectedVoice = voices.find(v => 
+          (v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Heera') || v.name.includes('Google UK English Female') || v.name.includes('Samantha') || v.name.includes('Victoria')) &&
+          (v.lang.startsWith('en') || v.lang.startsWith('hi'))
+        ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
+      }
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = initVoice;
+      initVoice();
+    }
+
+    // Populate Chapter Cards in Right Panel
+    function renderChapterCards() {
+      chaptersList.innerHTML = '';
+      scenes.forEach((s, idx) => {
+        const div = document.createElement('div');
+        div.className = `chapter-item ${idx === currentSceneIndex ? 'active' : ''}`;
+        div.innerHTML = `
+          <div class="chap-header">
+            <span class="chap-title">${s.title}</span>
+            <span class="chap-time">${formatTime(s.startTime)} - ${formatTime(s.endTime)}</span>
+          </div>
+          <div class="chap-desc">${s.headline} • ${s.tag}</div>
+        `;
+        div.onclick = () => jumpToScene(idx);
+        chaptersList.appendChild(div);
+      });
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function jumpToScene(idx) {
+      currentSceneIndex = idx;
+      currentTime = scenes[idx].startTime;
+      lastSpokenScene = -1;
+      updateUI();
+      if (isPlaying) {
+        speakScene(idx);
+      }
+    }
+
+    function speakScene(idx) {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const s = scenes[idx];
+      if (!s) return;
+
+      const utterance = new SpeechSynthesisUtterance(s.voiceText);
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.rate = 1.05;
+      utterance.pitch = 1.1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Canvas Drawing Engine (720 x 1280 Vertical Reel)
+    function draw() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const scene = scenes[currentSceneIndex] || scenes[0];
+      const sceneProgress = Math.min(1, Math.max(0, (currentTime - scene.startTime) / scene.duration));
+
+      // 1. Background Linen Texture
+      ctx.fillStyle = '#FAF6EE';
+      ctx.fillRect(0, 0, W, H);
+
+      // Tailor Grid
+      ctx.strokeStyle = 'rgba(212, 163, 89, 0.2)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // 2. Top Header inside Phone
+      ctx.fillStyle = '#2A1521';
+      ctx.fillRect(0, 0, W, 120);
+
+      // Gold Thread Bar
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, '#D4A359');
+      grad.addColorStop(0.5, '#C89447');
+      grad.addColorStop(1, '#2A1521');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 115, W, 5);
+
+      // Brand Logo & Title
+      ctx.fillStyle = '#FFFDF9';
+      ctx.font = '900 24px "Inter Tight", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('ThaiyalPathivu (தையல் பதிவு)', 30, 65);
+
+      ctx.fillStyle = '#D4A359';
+      ctx.font = '800 12px "Inter Tight", sans-serif';
+      ctx.fillText('SCALER & WISPR FLOW HACKATHON • TEAM K CUBE', 30, 95);
+
+      // 3. Middle Phone Stage: Scene Card Simulation (720 x 780)
+      const stageX = 30;
+      const stageY = 145;
+      const stageW = W - 60;
+      const stageH = 760;
+
+      ctx.fillStyle = '#FFFDF9';
+      ctx.strokeStyle = '#D4A359';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(stageX, stageY, stageW, stageH, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      // Scene Badge & Headline
+      ctx.fillStyle = '#2A1521';
+      ctx.beginPath();
+      ctx.roundRect(stageX + 24, stageY + 24, 220, 32, 10);
+      ctx.fill();
+      ctx.fillStyle = '#D4A359';
+      ctx.font = '900 12px "Inter Tight", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(scene.tag, stageX + 134, stageY + 45);
+
+      ctx.fillStyle = '#2A1521';
+      ctx.font = '900 28px "Inter Tight", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(scene.headline, stageX + 24, stageY + 95);
+
+      ctx.fillStyle = '#785E50';
+      ctx.font = '700 14px "Inter Tight", sans-serif';
+      ctx.fillText(scene.subhead, stageX + 24, stageY + 125);
+
+      // Render Scene Interactive Mockup inside the phone
+      renderSceneVisuals(ctx, stageX + 24, stageY + 150, stageW - 48, stageH - 180, scene, sceneProgress);
+
+      // 4. Kinetic Instagram Reel Subtitles Overlay (Lower Third)
+      const subY = 930;
+      ctx.fillStyle = '#2A1521';
+      ctx.beginPath();
+      ctx.roundRect(30, subY, W - 60, 200, 20);
+      ctx.fill();
+
+      // Golden Header on Subtitles
+      ctx.fillStyle = '#D4A359';
+      ctx.font = '900 13px "Inter Tight", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('🎙️ FEMALE VOICE • WISPR FLOW REEL NARRATION', 50, subY + 34);
+
+      // Dynamic Word-by-Word Kinetic Subtitle Text
+      const words = scene.voiceText.split(' ');
+      const wordsToShowCount = Math.floor(sceneProgress * words.length);
+      const activeWord = words[wordsToShowCount] || '';
+      const visibleText = words.slice(Math.max(0, wordsToShowCount - 16), wordsToShowCount + 1).join(' ');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 16px "Inter Tight", sans-serif';
+      wrapCanvasText(ctx, `"${visibleText}..."`, 50, subY + 65, W - 100, 26);
+
+      // Active highlighted word pill
+      if (activeWord) {
+        ctx.fillStyle = '#C89447';
+        ctx.beginPath();
+        ctx.roundRect(50, subY + 145, 180, 32, 8);
+        ctx.fill();
+        ctx.fillStyle = '#2A1521';
+        ctx.font = '900 14px "Inter Tight", sans-serif';
+        ctx.fillText(`▶ ${activeWord}`, 65, subY + 167);
+      }
+
+      // 5. Reel Footer Bar (Audio Wave & Progress Indicator)
+      ctx.fillStyle = '#140810';
+      ctx.fillRect(0, H - 120, W, 120);
+
+      // Equalizer bars
+      const barCount = 28;
+      const barW = (W - 80) / barCount;
+      for (let i = 0; i < barCount; i++) {
+        const h = Math.sin(currentTime * 12 + i * 0.45) * 16 + 22;
+        ctx.fillStyle = i % 2 === 0 ? '#C89447' : '#D4A359';
+        ctx.fillRect(40 + (i * barW), H - 45 - h, barW - 3, h);
+      }
+
+      // Time & Chapter Pill
+      ctx.fillStyle = '#FAF6EE';
+      ctx.font = '800 14px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${formatTime(currentTime)} / 03:00`, 40, H - 20);
+
+      ctx.fillStyle = '#D4A359';
+      ctx.font = '900 13px "Inter Tight", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`REEL SCENE ${currentSceneIndex + 1}/6`, W - 40, H - 20);
+    }
+
+    // Render Detailed Scene Visuals inside the Reel
+    function renderSceneVisuals(ctx, x, y, w, h, scene, progress) {
+      if (scene.id === 'intro') {
+        // Old Paper vs ThaiyalPathivu Cards
+        ctx.fillStyle = '#F5EDE0';
+        ctx.strokeStyle = '#D4A359';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, 160, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#A0384B';
+        ctx.font = '900 16px "Inter Tight", sans-serif';
+        ctx.fillText('❌ The Paper Problem in Bharat', x + 20, y + 36);
+
+        ctx.fillStyle = '#5A453A';
+        ctx.font = '600 13px "Inter Tight", sans-serif';
+        ctx.fillText('• 12M+ boutique tailors & artisans', x + 20, y + 70);
+        ctx.fillText('• Chalk-covered hands unable to type', x + 20, y + 98);
+        ctx.fillText('• Lost measurement slips & mental math errors', x + 20, y + 126);
+
+        // Thaiyal Voice Card
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(x, y + 180, w, 180, 14);
+        ctx.fill();
+
+        ctx.fillStyle = '#2E7D32';
+        ctx.font = '900 16px "Inter Tight", sans-serif';
+        ctx.fillText('⚡ ThaiyalPathivu Voice Solution', x + 20, y + 216);
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.font = '700 13px "Inter Tight", sans-serif';
+        ctx.fillText('✓ 100% Hands-free Voice Dictation', x + 20, y + 250);
+        ctx.fillText('✓ 3-Second Customer & Measurement Booking', x + 20, y + 278);
+        ctx.fillText('✓ Multi-lingual: Tamil, English, Hindi, Tanglish', x + 20, y + 306);
+        ctx.fillText('✓ 1-Click WhatsApp Invoices with UPI QR Code', x + 20, y + 334);
+      } 
+      else if (scene.id === 'engine') {
+        // Wispr Voice Engine Diagram
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, 140, 16);
+        ctx.fill();
+
+        ctx.fillStyle = '#D4A359';
+        ctx.font = '900 15px "Inter Tight", sans-serif';
+        ctx.fillText('🎙️ Wispr Flow Omnilingual Semantic Parser', x + 20, y + 40);
+
+        // Dialect Badges
+        const langs = ['தமிழ் (ta)', 'English (en)', 'Tanglish', 'हिंदी (hi)', 'Hinglish'];
+        langs.forEach((l, i) => {
+          ctx.fillStyle = '#FAF6EE';
+          ctx.beginPath();
+          ctx.roundRect(x + 20 + (i % 3 * 180), y + 60 + (Math.floor(i / 3) * 36), 160, 28, 6);
+          ctx.fill();
+          ctx.fillStyle = '#2A1521';
+          ctx.font = '800 11px "Inter Tight", sans-serif';
+          ctx.fillText(`• ${l}`, x + 30 + (i % 3 * 180), y + 78 + (Math.floor(i / 3) * 36));
+        });
+
+        // Fraction & Rules Box
+        ctx.fillStyle = '#FAF6EE';
+        ctx.strokeStyle = '#C89447';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x, y + 160, w, 200, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#2A1521';
+        ctx.font = '900 15px "Inter Tight", sans-serif';
+        ctx.fillText('Tested Indian Fraction & Grammar Rules:', x + 20, y + 195);
+
+        ctx.font = '600 13px "Inter Tight", sans-serif';
+        ctx.fillStyle = '#5A453A';
+        ctx.fillText('1. "muppathi aaru arai" ➔ 36.5" (half)', x + 20, y + 230);
+        ctx.fillText('2. "kaal" ➔ 0.25" • "aadha" ➔ 0.5"', x + 20, y + 260);
+        ctx.fillText('3. Prefix: "chest 36" & Suffix: "36 chest" mapped seamlessly', x + 20, y + 290);
+        ctx.fillText('4. Web Audio frequency analyzer visualizes voice decibels', x + 20, y + 320);
+      }
+      else if (scene.id === 'order_demo') {
+        // Live Dictation Bubble
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, 90, 14);
+        ctx.fill();
+
+        ctx.fillStyle = '#D4A359';
+        ctx.font = '800 12px "Inter Tight", sans-serif';
+        ctx.fillText('🎙️ SPOKEN DICTATION (TAMIL / TANGLISH / ENGLISH):', x + 20, y + 32);
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.font = 'italic 700 13px "Inter Tight", sans-serif';
+        ctx.fillText('"Priya Murugan lining blouse chest 36 waist 30 length 14.5 advance 200"', x + 20, y + 62);
+
+        // Grid of Parsed Fields
+        const items = [
+          { k: 'Customer', v: 'Priya Murugan' },
+          { k: 'Garment', v: 'Lining Blouse (Double Stitch)' },
+          { k: 'Chest / Bust', v: '36.0" (மார்பு)' },
+          { k: 'Waist / Band', v: '30.0" (இடுப்பு)' },
+          { k: 'Full Length', v: '14.5" (உயரம்)' },
+          { k: 'Advance', v: '₹200.00 Paid' },
+          { k: 'Balance', v: '₹220.00 Due' },
+          { k: 'Delivery', v: 'This Friday (05-Dec)' }
+        ];
+
+        items.forEach((it, i) => {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const bx = x + (col * (w / 2 + 5));
+          const by = y + 105 + (row * 60);
+
+          ctx.fillStyle = '#FAF6EE';
+          ctx.strokeStyle = '#2E7D32';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, w / 2 - 10, 52, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#8C7A70';
+          ctx.font = '700 10.5px "Inter Tight", sans-serif';
+          ctx.fillText(it.k, bx + 12, by + 18);
+
+          ctx.fillStyle = '#2A1521';
+          ctx.font = '900 13px "Inter Tight", sans-serif';
+          ctx.fillText(it.v, bx + 12, by + 38);
+        });
+      }
+      else if (scene.id === 'anatomy') {
+        // Garment Anatomy Blueprint
+        ctx.fillStyle = '#FAF6EE';
+        ctx.strokeStyle = '#D4A359';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, 360, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        // Front / Back View Switcher
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(x + 20, y + 20, 140, 32, 8);
+        ctx.fill();
+        ctx.fillStyle = '#D4A359';
+        ctx.font = '900 12px "Inter Tight", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('👗 Front View', x + 90, y + 41);
+
+        ctx.fillStyle = '#EBDDC8';
+        ctx.beginPath();
+        ctx.roundRect(x + 180, y + 20, 160, 32, 8);
+        ctx.fill();
+        ctx.fillStyle = '#2A1521';
+        ctx.fillText('🪡 Deep Back & Ties', x + 260, y + 41);
+
+        // Draw Saree Blouse CAD Vector
+        const bx = x + (w / 2);
+        const by = y + 180;
+
+        ctx.strokeStyle = '#2A1521';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(bx - 60, by - 60);
+        ctx.bezierCurveTo(bx - 20, by - 30, bx + 20, by - 30, bx + 60, by - 60);
+        ctx.lineTo(bx + 110, by - 40);
+        ctx.lineTo(bx + 130, by - 10);
+        ctx.lineTo(bx + 105, by + 80);
+        ctx.lineTo(bx - 105, by + 80);
+        ctx.lineTo(bx - 130, by - 10);
+        ctx.lineTo(bx - 110, by - 40);
+        ctx.closePath();
+        ctx.fillStyle = '#FFFDF9';
+        ctx.fill();
+        ctx.stroke();
+
+        // Princess Darts & Apex
+        ctx.strokeStyle = '#C89447';
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bx - 85, by - 10);
+        ctx.quadraticCurveTo(bx - 40, by + 20, bx - 30, by + 80);
+        ctx.moveTo(bx + 85, by - 10);
+        ctx.quadraticCurveTo(bx + 40, by + 20, bx + 30, by + 80);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Highlighted Chest Tape
+        ctx.strokeStyle = '#C89447';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(bx - 100, by + 10);
+        ctx.lineTo(bx + 100, by + 10);
+        ctx.stroke();
+
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(bx - 60, by - 4, 120, 26, 6);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 13px "Inter Tight", sans-serif';
+        ctx.fillText('Chest: 36.0"', bx, by + 14);
+
+        // Bottom Callout
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(x + 20, y + 295, w - 40, 48, 10);
+        ctx.fill();
+        ctx.fillStyle = '#D4A359';
+        ctx.font = '800 12px "Inter Tight", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('📐 Master Tailor Feature: Tapping line auto-focuses input!', x + 35, y + 325);
+      }
+      else if (scene.id === 'billing') {
+        // 41-Stitching Rates & WhatsApp Bill
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, 70, 12);
+        ctx.fill();
+
+        ctx.fillStyle = '#D4A359';
+        ctx.font = '900 15px "Inter Tight", sans-serif';
+        ctx.fillText('🧵 41-Stitching Cloth Catalogue (7 Categories)', x + 20, y + 30);
+        ctx.fillStyle = '#FAF6EE';
+        ctx.font = '600 11.5px "Inter Tight", sans-serif';
+        ctx.fillText('Blouses • Churidar • Anarkali & Gowns • Falls/Pico • Uniforms', x + 20, y + 52);
+
+        // WhatsApp Invoice Modal
+        ctx.fillStyle = '#FAF6EE';
+        ctx.strokeStyle = '#25D366';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x, y + 90, w, 260, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#075E54';
+        ctx.font = '900 15px "Inter Tight", sans-serif';
+        ctx.fillText('📱 1-Click WhatsApp Invoice (Order TH-101)', x + 20, y + 124);
+
+        ctx.fillStyle = '#2A1521';
+        ctx.font = '600 13px "Inter Tight", sans-serif';
+        ctx.fillText('Customer: Ananya Sharma • 9840123456', x + 20, y + 158);
+        ctx.fillText('Service: Aari Bridal Work Blouse (₹1500) + Pico (₹90)', x + 20, y + 188);
+        ctx.fillText('Total: ₹1,590 • Advance: ₹500 • Balance Due: ₹1,090', x + 20, y + 218);
+        ctx.fillText('Delivery: 03-Dec-2026 • UPI Payment QR Generated', x + 20, y + 248);
+
+        // WhatsApp Share Button
+        ctx.fillStyle = '#25D366';
+        ctx.beginPath();
+        ctx.roundRect(x + 20, y + 285, 260, 42, 10);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 14px "Inter Tight", sans-serif';
+        ctx.fillText('💬 Send to Customer WhatsApp', x + 35, y + 312);
+      }
+      else if (scene.id === 'closing') {
+        // Closing Finale Card
+        ctx.fillStyle = '#2A1521';
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, 350, 18);
+        ctx.fill();
+
+        ctx.fillStyle = '#D4A359';
+        ctx.font = '900 26px "Inter Tight", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('THAIYALPATHIVU (தையல் பதிவு)', x + (w / 2), y + 70);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 18px "Inter Tight", sans-serif';
+        ctx.fillText('"INDIA RUNS ON VOICE"', x + (w / 2), y + 110);
+
+        ctx.fillStyle = '#FAF6EE';
+        ctx.font = '600 14px "Inter Tight", sans-serif';
+        ctx.fillText('Empowering 12 Million Small Business Artisans', x + (w / 2), y + 145);
+
+        ctx.strokeStyle = '#D4A359';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x + 40, y + 180, w - 80, 75, 12);
+        ctx.stroke();
+
+        ctx.fillStyle = '#D4A359';
+        ctx.font = '900 16px "Inter Tight", sans-serif';
+        ctx.fillText('TEAM K CUBE', x + (w / 2), y + 212);
+        ctx.fillStyle = '#FAF6EE';
+        ctx.font = '600 12px "Inter Tight", sans-serif';
+        ctx.fillText('Scaler School of Technology • Wispr Flow Hackathon', x + (w / 2), y + 236);
+
+        ctx.fillStyle = '#2E7D32';
+        ctx.font = '800 14px "Inter Tight", sans-serif';
+        ctx.fillText('✓ Full Production Demo Ready for Hackathon Pitch', x + (w / 2), y + 300);
+      }
+    }
+
+    // Canvas Text Wrapper Helper
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line, x, currentY);
+          line = words[n] + ' ';
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, currentY);
+    }
+
+    // Animation & Playback Loop
+    let lastTime = performance.now();
+    function animate(timestamp) {
+      if (isPlaying) {
+        const delta = (timestamp - lastTime) / 1000;
+        currentTime += delta;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = TOTAL_DURATION;
+          isPlaying = false;
+          updateUI();
+          if (isRecording) stopRecording();
+        }
+
+        // Check Scene Change
+        const newSceneIdx = scenes.findIndex(s => currentTime >= s.startTime && currentTime < s.endTime);
+        if (newSceneIdx !== -1 && newSceneIdx !== currentSceneIndex) {
+          currentSceneIndex = newSceneIdx;
+          updateUI();
+        }
+
+        if (currentSceneIndex !== lastSpokenScene) {
+          lastSpokenScene = currentSceneIndex;
+          speakScene(currentSceneIndex);
+        }
+      }
+      lastTime = timestamp;
+
+      draw();
+      updateProgress();
+      requestAnimationFrame(animate);
+    }
+
+    function updateUI() {
+      playIcon.innerText = isPlaying ? '⏸ Pause Reel' : '▶ Play Reel';
+      timeDisplay.innerText = formatTime(currentTime);
+      const scene = scenes[currentSceneIndex] || scenes[0];
+      liveCaption.innerHTML = `<strong>${scene.tag}:</strong> "${scene.voiceText}"`;
+      renderChapterCards();
+    }
+
+    function updateProgress() {
+      const pct = (currentTime / TOTAL_DURATION) * 100;
+      progressFill.style.width = `${pct}%`;
+      timeDisplay.innerText = formatTime(currentTime);
+    }
+
+    playBtn.onclick = () => {
+      if (currentTime >= TOTAL_DURATION) {
+        currentTime = 0;
+        currentSceneIndex = 0;
+        lastSpokenScene = -1;
+      }
+      isPlaying = !isPlaying;
+      updateUI();
+      if (isPlaying && currentSceneIndex !== lastSpokenScene) {
+        lastSpokenScene = currentSceneIndex;
+        speakScene(currentSceneIndex);
+      } else if (!isPlaying && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+
+    restartBtn.onclick = () => {
+      currentTime = 0;
+      currentSceneIndex = 0;
+      lastSpokenScene = -1;
+      isPlaying = true;
+      updateUI();
+      speakScene(0);
+    };
+
+    muteBtn.onclick = () => {
+      isMuted = !isMuted;
+      muteLabel.innerText = isMuted ? '🔇 Voice Muted' : '🔊 Voiceover On';
+      if (isMuted && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else if (!isMuted && isPlaying) {
+        speakScene(currentSceneIndex);
+      }
+    };
+
+    timelineBar.onclick = (e) => {
+      const rect = timelineBar.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+      currentTime = pct * TOTAL_DURATION;
+      currentSceneIndex = scenes.findIndex(s => currentTime >= s.startTime && currentTime < s.endTime);
+      if (currentSceneIndex === -1) currentSceneIndex = 0;
+      lastSpokenScene = -1;
+      updateUI();
+      if (isPlaying) speakScene(currentSceneIndex);
+    };
+
+    // Video Recording Directly to WebM / MP4 file
+    recordBtn.onclick = () => {
+      if (isRecording) {
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    };
+
+    function startRecording() {
+      try {
+        recordedChunks = [];
+        const stream = canvas.captureStream(30);
+        let options = { mimeType: 'video/webm;codecs=vp9' };
+        try {
+          mediaRecorder = new MediaRecorder(stream, options);
+        } catch (e) {
+          mediaRecorder = new MediaRecorder(stream);
+        }
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            recordedChunks.push(e.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'ThaiyalPathivu_TeamKCube_Reel_Demo.webm';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          isRecording = false;
+          recordBtn.className = 'btn-record';
+          recordBtn.innerHTML = '<span>🔴 Download Reel (.webm / .mp4)</span>';
+        };
+
+        mediaRecorder.start(1000);
+        isRecording = true;
+        recordBtn.className = 'btn-record recording';
+        recordBtn.innerHTML = '<span>⏹️ Recording in Progress (Click to Stop & Save)</span>';
+
+        // Restart video from beginning for recording
+        currentTime = 0;
+        currentSceneIndex = 0;
+        lastSpokenScene = -1;
+        isPlaying = true;
+        updateUI();
+        speakScene(0);
+      } catch (err) {
+        alert('Recording error: ' + err.message);
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    // Start Animation Loop on Load
+    renderChapterCards();
+    updateUI();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
